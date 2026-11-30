@@ -36,6 +36,7 @@ await runBars({
       return [];
     }
     if (probe === "sent") return [];
+    if (probe === "cool" && i >= probeCool) probe = "idle";
     if (entryOk && s.cash >= CH[0]) { entryBar = i; stage = 1; peakGain = 0; trimDone = false; return [{ side: "buy", symbol: SYM, notional_quote_units: CH[0], max_slippage_bps: 12, client_id: `t${i}s1` }]; }
     if (i >= 200 && trades < 20 && probe === "idle" && i >= probeCool && s.cash >= PROBE) { probe = "sent"; probeId = `pb${i}`; return [{ side: "buy", symbol: SYM, notional_quote_units: PROBE, max_slippage_bps: 12, client_id: probeId }]; }
     return [];
